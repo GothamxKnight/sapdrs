@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAPDRS · Greater Noida</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-role="dispatcher">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>SAPDRS</h1>
+        <p>Smart Ambulance Priority &amp; Dynamic Routing · Greater Noida</p>
+      </div>
+    </div>
+
+    <nav class="roles" id="roleTabs">
+      <button class="role-btn active" data-role="dispatcher">Dispatcher</button>
+      <button class="role-btn" data-role="driver">Ambulance Driver</button>
+      <button class="role-btn" data-role="admin">Traffic Admin</button>
+    </nav>
+
+    <div class="controls">
+      <label class="switch" title="Apply congestion multiplier to hot-spot corridors">
+        <input type="checkbox" id="jamToggle">
+        <span class="slider"></span>
+        <span class="switch-label">Traffic jam</span>
+      </label>
+      <label class="select-label">Sim speed
+        <select id="speedSelect">
+          <option value="1">1×</option>
+          <option value="3">3×</option>
+          <option value="6" selected>6×</option>
+          <option value="12">12×</option>
+        </select>
+      </label>
+      <span class="conn" id="connStatus"><i></i><span>connecting…</span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div id="map"></div>
+
+    <aside class="panel">
+
+      <!-- ===================== DISPATCHER ===================== -->
+      <section class="view view-dispatcher">
+        <h2>Dispatcher Console</h2>
+        <p class="hint">Click anywhere on the map to report an incident. The system picks the nearest available unit and the nearest hospital by road.</p>
+
+        <div id="incidentResult" class="card empty">No incident reported yet.</div>
+
+        <h3>Fleet</h3>
+        <div id="fleetList" class="list"></div>
+
+        <h3>Active trips</h3>
+        <div id="tripList" class="list"></div>
+
+        <button id="resetBtn" class="btn danger">Reset simulation</button>
+
+        <div class="legend">
+          <span><i class="lg lg-leg1"></i>Unit → scene</span>
+          <span><i class="lg lg-fast"></i>Fastest to hospital</span>
+          <span><i class="lg lg-short"></i>Shortest to hospital</span>
+        </div>
+      </section>
+
+      <!-- ===================== DRIVER ===================== -->
+      <section class="view view-driver">
+        <h2>Driver Navigation</h2>
+        <div class="row">
+          <label class="select-label grow">Unit
+            <select id="driverUnit"></select>
+          </label>
+          <label class="check"><input type="checkbox" id="followUnit" checked> Follow</label>
+        </div>
+        <div id="driverCard" class="card empty">Select a unit.</div>
+      </section>
+
+      <!-- ===================== TRAFFIC ADMIN ===================== -->
+      <section class="view view-admin">
+        <h2>Traffic Control</h2>
+        <div class="row between">
+          <div>
+            <b>Automatic green corridor</b>
+            <p class="hint tight">350 m geofence around each responding ambulance</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="preemptToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <h3>Signals</h3>
+        <div id="signalList" class="list"></div>
+
+        <h3>Audit log</h3>
+        <div class="table-wrap">
+          <table class="audit">
+            <thead>
+              <tr><th>Time (IST)</th><th>Event</th><th>Signal</th><th>Unit</th><th>Details</th></tr>
+            </thead>
+            <tbody id="auditBody">
+              <tr><td colspan="5" class="muted">No events yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
